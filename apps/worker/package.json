@@ -19,7 +19,6 @@
     "@scolaly/config": "workspace:*",
     "@types/node": "catalog:",
     "concurrently": "catalog:",
-    "drizzle-orm": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
@@ -31,6 +30,7 @@
     "@scolaly/domain": "workspace:*",
     "@scolaly/referentials": "workspace:*",
     "bullmq": "catalog:",
+    "drizzle-orm": "catalog:",
     "ioredis": "catalog:",
     "nodemailer": "catalog:",
     "pino": "catalog:",
