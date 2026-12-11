@@ -37,7 +37,17 @@ import {
 } from '@scolaly/db';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Redis } from 'ioredis';
-import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  inject,
+  it,
+  vi,
+} from 'vitest';
 import { createPasswordAccount, type Auth } from '../src/auth/auth.js';
 import type { FieldEncryption } from '@scolaly/db';
 import { AUTH, FIELD_ENCRYPTION, VALKEY } from '../src/shared/tokens.js';
@@ -353,6 +363,16 @@ describe('RG-04-05 conflits', () => {
 });
 
 describe('RG-04-07 solutions proposées', () => {
+  // Les créneaux proposés sont postérieurs à « maintenant » : on se place avant la séance du
+  // 02/11/2026, sinon le test échoue une fois cette date passée. Seul Date est simulé.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-26T08:00:00.000Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('propose des salles libres assez grandes et des créneaux libres proches', async () => {
     const reponse = await requete('POST', '/api/edt/verification', scolarite, {
       ...seanceTd,
